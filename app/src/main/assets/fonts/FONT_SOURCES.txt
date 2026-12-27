@@ -1,0 +1,11 @@
+grass.ttf — subset of Liu Jian Mao Cao Regular (version 1.003)
+https://github.com/google/fonts/tree/main/ofl/liujianmaocao
+
+brush.ttf — subset of Ma Shan Zheng Regular (version 2.003)
+https://github.com/google/fonts/tree/main/ofl/mashanzheng
+
+serif.otf — subset of Noto Serif CJK SC Regular (version 2.003)
+https://github.com/notofonts/noto-cjk/tree/main/Serif
+
+All three fonts are renamed subsets containing only the eight characters 乾兑离震巽坎艮坤. Glyph outlines are from their respective upstream fonts. Each is redistributed under the SIL Open Font License 1.1, included alongside the font.
+

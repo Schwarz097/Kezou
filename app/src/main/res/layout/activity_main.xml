@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#CDB89A">
+
+    <FrameLayout
+        android:id="@+id/homePage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#B9A184">
+
+        <com.example.kezou.view.CoverView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:clickable="false"
+            android:focusable="false" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:paddingTop="48dp"
+            android:paddingBottom="48dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:padding="32dp">
+
+                <LinearLayout
+                    android:id="@+id/homeContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/castButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="64dp"
+                        android:background="@drawable/plaque_button"
+                        android:backgroundTint="@null"
+                        app:backgroundTint="@null"
+                        android:stateListAnimator="@null"
+                        android:elevation="0dp"
+                        android:gravity="center"
+                        android:paddingStart="36dp"
+                        android:paddingEnd="36dp"
+                        android:textAllCaps="false"
+                        android:text="@string/ui_time_cast"
+                        android:textColor="#E3D0B1"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:id="@+id/congenitalQuote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="4dp"
+                        android:text="未得卦先起數，以數起卦"
+                        android:textColor="#38251E"
+                        android:textSize="16sp" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/openAcquiredButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="64dp"
+                        android:layout_marginTop="40dp"
+                        android:background="@drawable/plaque_button"
+                        android:backgroundTint="@null"
+                        app:backgroundTint="@null"
+                        android:stateListAnimator="@null"
+                        android:elevation="0dp"
+                        android:gravity="center"
+                        android:paddingStart="36dp"
+                        android:paddingEnd="36dp"
+                        android:textAllCaps="false"
+                        android:text="@string/ui_acquired_cast"
+                        android:textColor="#E3D0B1"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:id="@+id/acquiredQuote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="4dp"
+                        android:text="未得數先得卦，以卦起數"
+                        android:textColor="#38251E"
+                        android:textSize="16sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/languageButton"
+            android:layout_width="64dp"
+            android:layout_height="44dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/kezou_mode"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
+            android:textAllCaps="false"
+            android:text="@string/ui_switch_language"
+            android:contentDescription="@string/ui_switch_language_description"
+            android:textColor="#38251E"
+            android:textSize="14sp" />
+
+    </FrameLayout>
+
+    <ScrollView
+        android:id="@+id/acquiredPage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingTop="12dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="24dp">
+
+            <Button
+                android:id="@+id/acquiredBackButton"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:text="@string/ui_back"
+                android:textColor="#38251E" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/farButton"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/kezou_mode"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:stateListAnimator="@null"
+                    android:elevation="0dp"
+                    android:textAllCaps="false"
+                    android:minWidth="0dp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:text="@string/ui_far"
+                    android:textColor="#38251E" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/nearButton"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/kezou_mode"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:stateListAnimator="@null"
+                    android:elevation="0dp"
+                    android:textAllCaps="false"
+                    android:minWidth="0dp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:text="@string/ui_near"
+                    android:textColor="#E3D0B1" />
+
+            </LinearLayout>
+
+            <com.example.kezou.view.CompassView
+                android:id="@+id/compassView"
+                android:layout_width="match_parent"
+                android:layout_height="340dp"
+                android:layout_marginTop="12dp" />
+
+            <LinearLayout
+                android:id="@+id/remotePanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/citySearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="#806249"
+                    android:hint="@string/ui_search_city"
+                    android:inputType="text"
+                    android:saveEnabled="false"
+                    android:singleLine="true"
+                    android:textColor="#38251E"
+                    android:textColorHint="#76503D" />
+
+                <LinearLayout
+                    android:id="@+id/cityResults"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <Button
+                    android:id="@+id/locationButton"
+                    style="?android:attr/borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:textAllCaps="false"
+                    android:text="@string/ui_location"
+                    android:textColor="#38251E" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/statusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="#76503D"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/acquiredButton"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/plaque_button"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:stateListAnimator="@null"
+                android:elevation="0dp"
+                android:textAllCaps="false"
+                android:text="@string/ui_cast"
+                android:paddingStart="36dp"
+                android:paddingEnd="36dp"
+                android:textColor="#E3D0B1"
+                android:textSize="18sp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <ScrollView
+        android:id="@+id/resultPage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingTop="12dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="24dp">
+
+            <Button
+                android:id="@+id/resultBackButton"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:text="@string/ui_back"
+                android:textColor="#38251E" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="16dp"
+                android:background="#967B55" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:paddingBottom="16dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/originalHex"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical" />
+
+                <LinearLayout
+                    android:id="@+id/mutualHex"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical" />
+
+                <LinearLayout
+                    android:id="@+id/changedHex"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#967B55" />
+
+            <TextView
+                android:id="@+id/resultText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:lineSpacingExtra="7dp"
+                android:textColor="#38251E"
+                android:textIsSelectable="true"
+                android:textSize="18sp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</FrameLayout>
