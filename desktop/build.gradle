@@ -1,0 +1,92 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.xerial:sqlite-jdbc:3.46.1.0'
+    runtimeOnly 'org.slf4j:slf4j-nop:1.7.36'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    mainClass = 'com.example.kezou.desktop.Desktop'
+}
+
+def androidSources = file('../app/src/main/java')
+def assets = file('../app/src/main/assets')
+def generatedText = layout.buildDirectory.dir('generated/hexText')
+
+sourceSets {
+    main {
+        java {
+            srcDir androidSources
+            include 'com/example/kezou/desktop/**'
+            include 'com/example/kezou/model/**'
+            include 'com/example/kezou/calculation/**'
+            include 'com/example/kezou/direction/Projection.java'
+        }
+        resources {
+            srcDir assets
+            srcDir generatedText
+            include 'cities.db', 'hex-text.properties', 'fonts/**'
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+tasks.register('prepareHexText') {
+    inputs.files(file("${assets}/hexagrams.json"), file("${assets}/hexagrams_en.json"))
+    outputs.dir(generatedText)
+    doLast {
+        def chinese = new groovy.json.JsonSlurper().parse(file("${assets}/hexagrams.json"), 'UTF-8')
+        def english = new groovy.json.JsonSlurper().parse(file("${assets}/hexagrams_en.json"), 'UTF-8').hexagrams
+        assert chinese.size() == 64 && english.size() == 64
+        def properties = new Properties()
+        chinese.each { number, entry ->
+            assert entry.lines.size() == 6
+            properties.setProperty("zh.${number}.name", entry.name)
+            properties.setProperty("zh.${number}.judgment", entry.judgment)
+            entry.lines.eachWithIndex { line, i -> properties.setProperty("zh.${number}.line.${i + 1}", line) }
+        }
+        english.each { key, entry ->
+            assert entry.lines.size() == 6
+            properties.setProperty("en.${key}.name", entry.pinyin + '\n(' + entry.meaning + ')')
+            properties.setProperty("en.${key}.judgment", entry.judgment)
+            entry.lines.eachWithIndex { line, i -> properties.setProperty("en.${key}.line.${i + 1}", line) }
+        }
+        def output = generatedText.get().file('hex-text.properties').asFile
+        output.parentFile.mkdirs()
+        output.withWriter('UTF-8') { properties.store(it, null) }
+    }
+}
+
+tasks.named('processResources') {
+    dependsOn 'prepareHexText'
+}
+
+tasks.register('smokeTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.example.kezou.desktop.DesktopTest'
+    systemProperty 'java.awt.headless', 'true'
+}
+
+tasks.named('check') {
+    dependsOn 'smokeTest'
+}
+
+tasks.named('test') {
+    enabled = false
+}
